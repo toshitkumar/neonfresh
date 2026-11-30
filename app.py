@@ -87,12 +87,14 @@ def inspect_video(path: Path) -> dict:
     v_stream = next((s for s in streams if s.get('codec_type') == 'video'), {})
     a_stream = next((s for s in streams if s.get('codec_type') == 'audio'), {})
 
-    format_tags = dict(fmt.get('tags') or {})
+    STRUCTURAL_MP4_KEYS = {'major_brand', 'minor_version', 'compatible_brands', 'language', 'handler_name', 'vendor_id'}
+    format_tags = {k: v for k, v in (fmt.get('tags') or {}).items() if k.lower() not in STRUCTURAL_MP4_KEYS}
     stream_tags = {}
     for idx, s in enumerate(streams):
         st = s.get('tags') or {}
         for k, v in st.items():
-            stream_tags[f"stream_{idx}_{s.get('codec_type', 'track')}.{k}"] = v
+            if k.lower() not in STRUCTURAL_MP4_KEYS:
+                stream_tags[f"stream_{idx}_{s.get('codec_type', 'track')}.{k}"] = v
 
     all_tags = {**{f'container.{k}': v for k, v in format_tags.items()}, **stream_tags}
     fps_raw = v_stream.get('r_frame_rate', '30/1')
