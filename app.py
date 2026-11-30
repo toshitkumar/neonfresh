@@ -508,12 +508,16 @@ def clean_video(body: dict):
             if not needs_encode:
                 cmd += ['-map', '0:v:0', '-map', '0:a?', '-c', 'copy']
             else:
+                if str(body.get('canvas_layout') or 'none') != 'none':
+                    applied_shields.append(f"Picture-in-Picture Studio Canvas ({body.get('canvas_layout')} over Mirrored Blurred Backdrop)")
                 if float(body.get('crop_pct') or 0) > 0:
                     applied_shields.append(f"Dynamic Smart Zoom Crop ({body.get('crop_pct')}%)")
                 if body.get('dynamic_motion'):
                     applied_shields.append('Dynamic Breathing Pan Drift (Continuous X/Y Spatial Desync)')
+                if body.get('periodic_mirror'):
+                    applied_shields.append('Periodic Horizontal Mirror Switch (Flips Left/Right Every 18s)')
                 if body.get('perspective_tilt'):
-                    applied_shields.append('Micro-Rotation Geometry Warp (0.35° Sinusoidal Tilt)')
+                    applied_shields.append('Micro-Rotation Geometry Warp (0.5° Sinusoidal Tilt)')
                 if int(body.get('frame_pad') or 0) > 0:
                     applied_shields.append(f"Cinema Studio Border Frame ({body.get('frame_pad')}px)")
                 if str(body.get('color_grade') or 'none') != 'none':
@@ -558,13 +562,13 @@ def clean_video(body: dict):
                     applied_shields.append(f'Mixed Safe Background Audio Bed ({int(audio_bed_vol*100)}%)')
                 elif body.get('ambient_drone'):
                     af_chain = ','.join(a_filters) if a_filters else 'anull'
-                    fc = f"anoisesrc=color=brown:r=48000:a=0.008,lowpass=f=240[amb];[0:a]{af_chain}[a0];[a0][amb]amix=inputs=2:duration=first[aout]"
+                    fc = f"anoisesrc=color=brown:r=48000:a=0.014,lowpass=f=260[amb];[0:a]{af_chain}[a0];[a0][amb]amix=inputs=2:duration=first[aout]"
                     if v_filters:
                         fc = f"[0:v]{','.join(v_filters)}[vout];" + fc
                         cmd += ['-filter_complex', fc, '-map', '[vout]', '-map', '[aout]']
                     else:
                         cmd += ['-filter_complex', fc, '-map', '0:v:0', '-map', '[aout]']
-                    applied_shields.append('Sub-Audible Ambient Spectral Mask (-36dB Brown Noise Bed)')
+                    applied_shields.append('Sub-Audible Ambient Spectral Mask (-32dB Brown Noise Bed)')
                 else:
                     cmd += ['-map', '0:v:0', '-map', '0:a?']
                     if v_filters:

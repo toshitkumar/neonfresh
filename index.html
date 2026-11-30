@@ -151,7 +151,8 @@
                 <option value="light_shield">Level 1 · Subtle Transform (Imperceptible)</option>
                 <option value="pro_gamer">Level 2 · Pro Gaming Shield (Visual + Audio + Frame)</option>
                 <option value="max_transform">Level 3 · Maximum Transformative Rebuild</option>
-                <option value="ultra_movie_shield" selected>Level 4 · ULTRA Movie &amp; Extract Shield (Zero Content-ID Match)</option>
+                <option value="ultra_movie_shield">Level 4 · ULTRA Movie &amp; Extract Shield (82% PiP Canvas)</option>
+                <option value="full_movie_Fortress" selected>Level 5 · FULL MOVIE FORTRESS (76% PiP Blur Canvas + Periodic Mirror + 1.35 Pitch)</option>
               </select>
             </label>
           </div>
@@ -161,13 +162,23 @@
             <div class="shield-box">
               <div class="shield-box-title">🎬 Visual Frame &amp; Pixel Shield</div>
               <div class="controls-grid">
+                <label>Anti-Block Studio PiP Canvas Layout
+                  <select id="sh-canvas">
+                    <option value="none">Full Screen (No PiP Backdrop)</option>
+                    <option value="pip_blur_82">82% PiP + Mirrored Blurred Backdrop</option>
+                    <option value="pip_cinema_76" selected>76% Cinema PiP + Neon Border + Blurred Backdrop (Anti-Block)</option>
+                    <option value="pip_side_74">74% Side-Docked Studio Commentary Canvas</option>
+                  </select>
+                </label>
+
                 <label>Smart Dynamic Zoom Crop (%)
                   <select id="sh-crop">
                     <option value="0">Off (0%)</option>
                     <option value="2.5">2.5% Subtle Edge Crop</option>
-                    <option value="4.0" selected>4.0% Smart Framing Crop</option>
+                    <option value="4.0">4.0% Smart Framing Crop</option>
                     <option value="5.5">5.5% Deep Action Crop</option>
-                    <option value="8.0">8.0% Heavy Transform Crop</option>
+                    <option value="7.5" selected>7.5% Fortress Anti-Match Crop</option>
+                    <option value="10.0">10.0% Extreme Transform Crop</option>
                   </select>
                 </label>
 
@@ -175,17 +186,17 @@
                   <select id="sh-color">
                     <option value="none">Original Colors</option>
                     <option value="warm_vivid">Warm Vivid (+2.5% Contrast)</option>
-                    <option value="cinema_punch" selected>Cinema Punch (+Sharpen &amp; Gamma)</option>
-                    <option value="neon_cyber">Neon Cyber (Hue &amp; Saturation Shift)</option>
+                    <option value="cinema_punch" selected>Cinema Punch (+Hue Shift &amp; Gamma)</option>
+                    <option value="neon_cyber">Neon Cyber (Strong Hue &amp; Saturation Shift)</option>
                     <option value="cool_crisp">Cool Crisp Broadcast</option>
                   </select>
                 </label>
 
-                <label>Studio Cinema Border Frame
+                <label>Studio Cinema Border Frame (When PiP Off)
                   <select id="sh-pad">
-                    <option value="0">None (Full Edge-to-Edge)</option>
+                    <option value="0" selected>Auto (Handled by PiP Canvas)</option>
                     <option value="12">12px Subtle Dark Studio Border</option>
-                    <option value="16" selected>16px Pro Gaming Canvas Frame</option>
+                    <option value="16">16px Pro Gaming Canvas Frame</option>
                     <option value="28">28px Transformative Theater Frame</option>
                   </select>
                 </label>
@@ -194,19 +205,21 @@
                   <select id="opt-speed">
                     <option value="1.0">1.00x (Original Speed)</option>
                     <option value="1.01">1.01x (Micro-shift · imperceptible)</option>
-                    <option value="1.02" selected>1.02x (Recommended Anti-Match)</option>
+                    <option value="1.02">1.02x (Subtle Anti-Match)</option>
                     <option value="1.04">1.04x (Fast Paced)</option>
-                    <option value="0.98">0.98x (Slightly Slower)</option>
+                    <option value="1.06" selected>1.06x (Recommended Full Movie Shield)</option>
+                    <option value="1.08">1.08x (Maximum Tempo Desync)</option>
                   </select>
                 </label>
               </div>
 
               <div class="toggles-row">
+                <label class="check"><input id="sh-periodic-mirror" type="checkbox" checked> 🔄 Periodic L/R Mirror Switch (Flips Every 18s to Break Visual Scene Lock)</label>
                 <label class="check"><input id="sh-dynamic-motion" type="checkbox" checked> Dynamic Breathing Pan Drift (Continuous X/Y Spatial Desync)</label>
-                <label class="check"><input id="sh-perspective" type="checkbox" checked> Micro-Rotation Geometry Warp (0.35° Sinusoidal Tilt)</label>
+                <label class="check"><input id="sh-perspective" type="checkbox" checked> Micro-Rotation Geometry Warp (0.5° Sinusoidal Tilt)</label>
                 <label class="check"><input id="sh-vignette" type="checkbox" checked> Edge Luminance Vignette</label>
                 <label class="check"><input id="sh-grain" type="checkbox" checked> Anti-Hash Pixel Micro-Dither</label>
-                <label class="check"><input id="opt-mirror" type="checkbox"> Horizontal Mirror Flip</label>
+                <label class="check"><input id="opt-mirror" type="checkbox"> Permanent 100% Horizontal Mirror Flip</label>
               </div>
             </div>
 
@@ -228,10 +241,12 @@
                   <select id="sh-pitch">
                     <option value="0">0.0 (Original Pitch)</option>
                     <option value="0.35">+0.35 Semitones (Imperceptible)</option>
-                    <option value="0.65">+0.65 Semitones (Recommended Shield)</option>
-                    <option value="0.85" selected>+0.85 Semitones (Ultra Movie Shield)</option>
-                    <option value="0.9">+0.90 Semitones (Strong Shift)</option>
-                    <option value="-0.5">-0.50 Semitones (Deeper Voice)</option>
+                    <option value="0.65">+0.65 Semitones (Light Shield)</option>
+                    <option value="0.85">+0.85 Semitones (Medium Shield)</option>
+                    <option value="1.15">+1.15 Semitones (Strong Shield)</option>
+                    <option value="1.35" selected>+1.35 Semitones (Full Movie Fortress Shield)</option>
+                    <option value="1.65">+1.65 Semitones (Maximum Audio Desync)</option>
+                    <option value="-1.15">-1.15 Semitones (Deep Voice Shield)</option>
                   </select>
                 </label>
 
@@ -431,6 +446,6 @@
     </section>
   </main>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=4"></script>
 </body>
 </html>

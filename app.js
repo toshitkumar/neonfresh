@@ -7,7 +7,9 @@ let lastScannedSegments = null;
 
 const PRESET_MAP = {
   off: {
+    canvas: 'none',
     crop: '0',
+    periodic_mirror: false,
     dynamic_motion: false,
     perspective: false,
     color: 'none',
@@ -23,7 +25,9 @@ const PRESET_MAP = {
     rhythm: false,
   },
   light_shield: {
+    canvas: 'none',
     crop: '2.5',
+    periodic_mirror: false,
     dynamic_motion: false,
     perspective: false,
     color: 'warm_vivid',
@@ -39,7 +43,9 @@ const PRESET_MAP = {
     rhythm: false,
   },
   pro_gamer: {
+    canvas: 'none',
     crop: '4.0',
+    periodic_mirror: false,
     dynamic_motion: true,
     perspective: false,
     color: 'cinema_punch',
@@ -55,12 +61,14 @@ const PRESET_MAP = {
     rhythm: false,
   },
   max_transform: {
+    canvas: 'none',
     crop: '5.5',
+    periodic_mirror: false,
     dynamic_motion: true,
     perspective: true,
     color: 'neon_cyber',
     pad: '28',
-    speed: '1.02',
+    speed: '1.04',
     vignette: true,
     grain: true,
     pitch: '0.9',
@@ -71,15 +79,35 @@ const PRESET_MAP = {
     rhythm: true,
   },
   ultra_movie_shield: {
+    canvas: 'pip_blur_82',
     crop: '5.5',
+    periodic_mirror: false,
     dynamic_motion: true,
     perspective: true,
     color: 'cinema_punch',
-    pad: '16',
-    speed: '1.02',
+    pad: '0',
+    speed: '1.04',
     vignette: true,
     grain: true,
-    pitch: '0.85',
+    pitch: '1.15',
+    eq: 'broadcast_eq',
+    notch: true,
+    phase: true,
+    ambient: true,
+    rhythm: true,
+  },
+  full_movie_Fortress: {
+    canvas: 'pip_cinema_76',
+    crop: '7.5',
+    periodic_mirror: true,
+    dynamic_motion: true,
+    perspective: true,
+    color: 'cinema_punch',
+    pad: '0',
+    speed: '1.06',
+    vignette: true,
+    grain: true,
+    pitch: '1.35',
     eq: 'broadcast_eq',
     notch: true,
     phase: true,
@@ -90,7 +118,9 @@ const PRESET_MAP = {
 
 function applyPresetToInputs(presetKey) {
   const cfg = PRESET_MAP[presetKey] || PRESET_MAP.off;
+  $('sh-canvas').value = cfg.canvas;
   $('sh-crop').value = cfg.crop;
+  $('sh-periodic-mirror').checked = cfg.periodic_mirror;
   $('sh-dynamic-motion').checked = cfg.dynamic_motion;
   $('sh-perspective').checked = cfg.perspective;
   $('sh-color').value = cfg.color;
@@ -359,7 +389,9 @@ $('clean-btn').addEventListener('click', async () => {
     source_id: currentSource.source_id,
     mode: selectedMode,
     shield_preset: $('shield-preset').value,
+    canvas_layout: $('sh-canvas').value,
     crop_pct: Number($('sh-crop').value || 0),
+    periodic_mirror: $('sh-periodic-mirror').checked,
     dynamic_motion: $('sh-dynamic-motion').checked,
     perspective_tilt: $('sh-perspective').checked,
     color_grade: $('sh-color').value,
