@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NeonFresh Studio · By Toshit Kumar</title>
+  <link rel="stylesheet" href="/assets/style.css?v=2">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/">
+      <span class="logo-mark">NF↗</span>
+      <div>
+        NEONFRESH
+        <small>BY TOSHIT KUMAR</small>
+      </div>
+    </a>
+
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-view="cleaner">✦ &nbsp; Clean &amp; Rebuild</button>
+    <button class="nav" data-view="history">▦ &nbsp; Fresh Library <span id="history-count" class="badge">0</span></button>
+
+    <div class="side-card">
+      <div class="side-status">● Metadata + Copyright Shield</div>
+      <p>Wipes container tags, transforms visual &amp; audio signatures, and rebuilds a fresh video hash on your PC.</p>
+    </div>
+
+    <div class="signature">
+      BUILT FOR CLEAN FULL VIDEOS.
+      <small>
+        <a href="https://www.youtube.com/@TechwithToshit" target="_blank" rel="noopener">Toshit Kumar · YouTube</a>
+        ·
+        <a href="https://github.com/toshitkumar/neonfresh" target="_blank" rel="noopener">GitHub</a>
+      </small>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">TOSHIT KUMAR STUDIO · FULL VIDEO METADATA WIPER &amp; COPYRIGHT SHIELD</div>
+      <div class="hero-top">
+        <h1>Zero metadata. <em>Brand new video.</em></h1>
+        <div class="social-links">
+          <a class="btn-pill yt" href="https://www.youtube.com/@TechwithToshit" target="_blank" rel="noopener">▶ YouTube · Toshit Kumar</a>
+          <a class="btn-pill gh" href="https://github.com/toshitkumar/neonfresh" target="_blank" rel="noopener">★ GitHub · toshitkumar/neonfresh</a>
+        </div>
+      </div>
+      <p class="subtitle">Upload any video or paste a YouTube/Twitch/Kick link. Inspect hidden metadata, strip 100% of tags &amp; chapters, apply visual/audio Copyright Shield transforms, and generate a fresh full-length MP4.</p>
+      <div class="health-strip" id="health-strip">Checking system readiness...</div>
+    </header>
+
+    <!-- VIEW 1: CLEANER & REBUILDER -->
+    <section id="cleaner-view">
+      <!-- STEP 01: BRING VIDEO -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step">01</span> Bring your full video</h2>
+          <label class="upload-btn">
+            ↑ Upload Local Video (MP4 / MKV / MOV / WEBM)
+            <input id="file-input" type="file" accept="video/*" hidden>
+          </label>
+        </div>
+
+        <div class="url-row">
+          <input id="url-input" type="url" placeholder="Or paste a YouTube, Twitch, or Kick video link to download full video...">
+          <select id="url-quality" title="Download resolution">
+            <option value="2160">4K (2160p)</option>
+            <option value="1440">2K (1440p)</option>
+            <option value="1080" selected>1080p Full HD</option>
+            <option value="720">720p HD</option>
+          </select>
+          <button class="primary" id="import-btn">Import Link ↗</button>
+        </div>
+
+        <div id="import-progress-box" class="progress-box" hidden>
+          <div class="progress-bar"><div id="import-bar"></div></div>
+          <div class="progress-text" id="import-status">Starting...</div>
+        </div>
+
+        <!-- SOURCE INSPECTOR -->
+        <div id="source-inspector" class="inspector-grid" hidden>
+          <div class="video-card">
+            <div class="card-title">Loaded Source Video</div>
+            <video id="source-player" controls preload="metadata"></video>
+            <div class="meta-badges" id="source-badges"></div>
+          </div>
+
+          <div class="meta-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Detected Hidden Metadata &amp; Fingerprint</div>
+                <small class="muted" id="source-name-label"></small>
+              </div>
+              <span class="danger-pill" id="detected-tags-pill">0 Tags Found</span>
+            </div>
+            <div class="hash-row">
+              <span>Original SHA-256 Fingerprint:</span>
+              <code id="source-hash">—</code>
+            </div>
+            <div class="tags-table-wrap">
+              <table class="tags-table">
+                <thead>
+                  <tr><th>Metadata Key</th><th>Embedded Value</th></tr>
+                </thead>
+                <tbody id="source-tags-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 02: CLEANING & REBUILD MODE -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="step">02</span> Choose Fresh Rebuild Mode</h2>
+          <span class="muted">Full length preserved · No clipping</span>
+        </div>
+
+        <div class="mode-cards" id="mode-cards">
+          <button type="button" class="mode-card active" data-mode="fast_remux">
+            <div class="mode-tag">⚡ 1–3 SECONDS</div>
+            <b>Ultra-Fast Metadata Wipe (Stream Copy)</b>
+            <small>Strips 100% container tags, stream tags, chapters &amp; encoder strings without re-encoding pixels. Zero quality loss, new container hash.</small>
+          </button>
+
+          <button type="button" class="mode-card" data-mode="deep_reencode">
+            <div class="mode-tag">🔥 GPU ACCELERATED</div>
+            <b>Deep Fresh Re-Encode (New Video &amp; Audio Stream)</b>
+            <small>Re-encodes every video frame &amp; audio sample via NVIDIA NVENC / x264 with bitexact flags. Generates completely new stream packets &amp; file hash.</small>
+          </button>
+
+          <button type="button" class="mode-card" data-mode="stealth_fresh">
+            <div class="mode-tag">🛡️ ANTI-FINGERPRINT</div>
+            <b>Stealth Fresh Rebuild (Pixel + Audio Refresh)</b>
+            <small>Wipes all metadata + activates Copyright &amp; Content-ID Shield transforms below for a 100% unique visual and audio digital signature.</small>
+          </button>
+        </div>
+
+        <!-- NEW COPYRIGHT & CONTENT-ID SHIELD MODULE -->
+        <div class="shield-module">
+          <div class="shield-header">
+            <div>
+              <h3>🛡️ Copyright &amp; Content-ID Transform Shield <span class="new-badge">NEW MODULE</span></h3>
+              <p class="muted">Transforms visual macroblocks, color LUTs, framing, branding, and audio frequency/pitch spectra to help avoid automated duplicate &amp; Content-ID claims.</p>
+            </div>
+            <label class="preset-select-wrap">
+              <span>One-Click Shield Preset</span>
+              <select id="shield-preset">
+                <option value="off">Off (Metadata Wipe Only)</option>
+                <option value="light_shield">Level 1 · Subtle Transform (Imperceptible)</option>
+                <option value="pro_gamer">Level 2 · Pro Gaming Shield (Visual + Audio + Frame)</option>
+                <option value="max_transform">Level 3 · Maximum Transformative Rebuild</option>
+                <option value="ultra_movie_shield" selected>Level 4 · ULTRA Movie &amp; Extract Shield (Zero Content-ID Match)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="shield-columns">
+            <!-- VISUAL SHIELD -->
+            <div class="shield-box">
+              <div class="shield-box-title">🎬 Visual Frame &amp; Pixel Shield</div>
+              <div class="controls-grid">
+                <label>Smart Dynamic Zoom Crop (%)
+                  <select id="sh-crop">
+                    <option value="0">Off (0%)</option>
+                    <option value="2.5">2.5% Subtle Edge Crop</option>
+                    <option value="4.0" selected>4.0% Smart Framing Crop</option>
+                    <option value="5.5">5.5% Deep Action Crop</option>
+                    <option value="8.0">8.0% Heavy Transform Crop</option>
+                  </select>
+                </label>
+
+                <label>Color Grading &amp; LUT Shift
+                  <select id="sh-color">
+                    <option value="none">Original Colors</option>
+                    <option value="warm_vivid">Warm Vivid (+2.5% Contrast)</option>
+                    <option value="cinema_punch" selected>Cinema Punch (+Sharpen &amp; Gamma)</option>
+                    <option value="neon_cyber">Neon Cyber (Hue &amp; Saturation Shift)</option>
+                    <option value="cool_crisp">Cool Crisp Broadcast</option>
+                  </select>
+                </label>
+
+                <label>Studio Cinema Border Frame
+                  <select id="sh-pad">
+                    <option value="0">None (Full Edge-to-Edge)</option>
+                    <option value="12">12px Subtle Dark Studio Border</option>
+                    <option value="16" selected>16px Pro Gaming Canvas Frame</option>
+                    <option value="28">28px Transformative Theater Frame</option>
+                  </select>
+                </label>
+
+                <label>Playback Speed Shift
+                  <select id="opt-speed">
+                    <option value="1.0">1.00x (Original Speed)</option>
+                    <option value="1.01">1.01x (Micro-shift · imperceptible)</option>
+                    <option value="1.02" selected>1.02x (Recommended Anti-Match)</option>
+                    <option value="1.04">1.04x (Fast Paced)</option>
+                    <option value="0.98">0.98x (Slightly Slower)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="toggles-row">
+                <label class="check"><input id="sh-dynamic-motion" type="checkbox" checked> Dynamic Breathing Pan Drift (Continuous X/Y Spatial Desync)</label>
+                <label class="check"><input id="sh-perspective" type="checkbox" checked> Micro-Rotation Geometry Warp (0.35° Sinusoidal Tilt)</label>
+                <label class="check"><input id="sh-vignette" type="checkbox" checked> Edge Luminance Vignette</label>
+                <label class="check"><input id="sh-grain" type="checkbox" checked> Anti-Hash Pixel Micro-Dither</label>
+                <label class="check"><input id="opt-mirror" type="checkbox"> Horizontal Mirror Flip</label>
+              </div>
+            </div>
+
+            <!-- AUDIO CONTENT-ID SHIELD -->
+            <div class="shield-box">
+              <div class="shield-box-title">🔊 Audio Content-ID &amp; Music Shield</div>
+              <div class="controls-grid">
+                <label>Audio Protection Mode
+                  <select id="sh-audio-mode">
+                    <option value="keep_transform" selected>Keep Audio + Apply Pitch/EQ Shield</option>
+                    <option value="voice_isolate">Voice Isolate (Suppress Background Music)</option>
+                    <option value="mix_bed">Mix Safe Background Audio Track Under Video</option>
+                    <option value="replace_bed">Replace Audio Completely with Uploaded Track</option>
+                    <option value="mute">Mute Original Audio (100% Audio Claim Immune)</option>
+                  </select>
+                </label>
+
+                <label>Pitch &amp; Formant Shift (Semitones)
+                  <select id="sh-pitch">
+                    <option value="0">0.0 (Original Pitch)</option>
+                    <option value="0.35">+0.35 Semitones (Imperceptible)</option>
+                    <option value="0.65">+0.65 Semitones (Recommended Shield)</option>
+                    <option value="0.85" selected>+0.85 Semitones (Ultra Movie Shield)</option>
+                    <option value="0.9">+0.90 Semitones (Strong Shift)</option>
+                    <option value="-0.5">-0.50 Semitones (Deeper Voice)</option>
+                  </select>
+                </label>
+
+                <label>Spectral EQ &amp; Stereo Phase
+                  <select id="sh-eq">
+                    <option value="none">Flat (None)</option>
+                    <option value="vocal_clarity">Vocal Clarity EQ</option>
+                    <option value="broadcast_eq" selected>Broadcast Multi-Band + ExtraStereo</option>
+                    <option value="deep_warm">Deep Warmth + Phase Widener</option>
+                  </select>
+                </label>
+
+                <label>Upload Safe Audio / Commentary Track (Optional)
+                  <div style="display:flex;gap:8px;align-items:center">
+                    <label class="upload-btn" style="padding:7px 12px;font-size:12px">
+                      ↑ Choose Audio
+                      <input id="audio-bed-input" type="file" accept="audio/*" hidden>
+                    </label>
+                    <span id="audio-bed-label" class="muted" style="font-size:12px">No track uploaded</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="toggles-row">
+                <label class="check"><input id="sh-notch" type="checkbox" checked> 4-Band Content-ID FFT Notch Comb Filter (540/1280/2480/3880 Hz)</label>
+                <label class="check"><input id="sh-phase" type="checkbox" checked> Dynamic Audio Micro-Phase &amp; Room Echo Modulation</label>
+                <label class="check"><input id="sh-ambient" type="checkbox" checked> Sub-Audible Ambient Spectral Mask (-36dB Brown Noise)</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- BRANDING, INTRO/OUTRO TRIM & METADATA -->
+          <div class="shield-box" style="margin-top:14px">
+            <div class="shield-box-title">🏷️ Transformative Branding Overlay &amp; Intro/Outro Trim</div>
+            <div class="controls-grid">
+              <label>Burn-in Channel Watermark (Top-Right)
+                <input id="sh-watermark" type="text" placeholder="e.g. TOSHIT KUMAR GAMING" value="TOSHIT KUMAR">
+              </label>
+
+              <label>Transformative Credit / Commentary Badge (Bottom-Left)
+                <input id="sh-badge" type="text" placeholder="e.g. Edited &amp; Commentary by Toshit Kumar">
+              </label>
+
+              <label>Trim Intro Seconds (Manual Cut)
+                <input id="sh-trim-start" type="number" min="0" max="300" step="0.5" value="0">
+              </label>
+
+              <label>Trim Outro Seconds (Manual Cut)
+                <input id="sh-trim-end" type="number" min="0" max="300" step="0.5" value="0">
+              </label>
+
+              <label>Output Resolution
+                <select id="opt-resolution">
+                  <option value="original" selected>Keep Original Resolution</option>
+                  <option value="2160">4K (2160p)</option>
+                  <option value="1440">1440p QHD</option>
+                  <option value="1080">1080p Full HD</option>
+                  <option value="720">720p HD</option>
+                </select>
+              </label>
+
+              <label>Frame Rate (FPS)
+                <select id="opt-fps">
+                  <option value="0" selected>Keep Original FPS</option>
+                  <option value="60">60 FPS</option>
+                  <option value="30">30 FPS</option>
+                  <option value="24">24 FPS</option>
+                </select>
+              </label>
+
+              <label>Custom Container Title (Blank = 0 tags)
+                <input id="opt-title" type="text" placeholder="Leave blank for 100% empty metadata">
+              </label>
+
+              <label>Custom Creator Metadata (Optional)
+                <input id="opt-author" type="text" placeholder="e.g. Toshit Kumar">
+              </label>
+            </div>
+          </div>
+
+          <!-- NEW AUTO MOVIE INTRO, END CREDITS & SONG REMOVER -->
+          <div class="shield-box" style="margin-top:14px;border-color:rgba(255,61,110,0.45)">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px">
+              <div>
+                <div class="shield-box-title" style="color:#ff7b95">🎵 Auto Movie Intro, End Credits &amp; Song Remover <span class="new-badge">AI AUDIO SCANNER</span></div>
+                <small class="muted">Automatically detects and removes movie studio intros, ending credits, and copyrighted musical numbers/songs across the full movie.</small>
+              </div>
+              <button type="button" class="secondary" id="scan-segments-btn" style="border-color:var(--cyan);color:var(--cyan)">🔍 Scan Video for Intro &amp; Songs Now</button>
+            </div>
+
+            <div class="controls-grid">
+              <label>Song / Musical Number Action
+                <select id="sh-song-action">
+                  <option value="cut_video" selected>✂️ Auto-Cut Song Scenes Completely (Remove Video + Audio)</option>
+                  <option value="suppress_song_music">🔉 Auto-Suppress Song Music (-18dB during songs, keep video)</option>
+                  <option value="mute_song_audio">🔇 Auto-Mute Audio Only During Songs (Keep video playing)</option>
+                  <option value="off">Off (Keep Songs Untouched)</option>
+                </select>
+              </label>
+
+              <label>Music / Song Detection Sensitivity
+                <select id="sh-song-sensitivity">
+                  <option value="gentle">Gentle (Only Long Songs &ge; 35s)</option>
+                  <option value="balanced" selected>Balanced (Movie Songs &amp; Musical Themes &ge; 22s)</option>
+                  <option value="aggressive">Aggressive (Even Short BGM / Music Tracks &ge; 14s)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="toggles-row">
+              <label class="check"><input id="sh-auto-intro" type="checkbox" checked> 🎬 Auto-Detect &amp; Cut Movie Studio Intro / Opening Theme</label>
+              <label class="check"><input id="sh-auto-outro" type="checkbox" checked> 🎞️ Auto-Detect &amp; Cut Movie End Credits / Outro Music</label>
+              <label class="check"><input id="sh-rhythm-cut" type="checkbox" checked> ⏱️ Temporal Content-ID Rhythm Slicer (0.28s micro-cut every 18s to break continuous timeline matching)</label>
+            </div>
+
+            <div id="scan-results-box" class="applied-shields-box" hidden style="margin-top:12px">
+              <div class="card-title" id="scan-summary-text" style="margin-bottom:8px">Detected Timeline Segments:</div>
+              <div class="shield-tags" id="scan-segments-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <div>
+            <b id="ready-label">Upload or import a video in Step 01 to begin.</b>
+            <p class="muted">Strips <code>-map_metadata -1</code>, applies Copyright &amp; Content-ID Shield layers, and encodes a fresh MP4.</p>
+          </div>
+          <button class="primary make-btn" id="clean-btn" disabled>⚡ Apply Shield &amp; Make Fresh Video</button>
+        </div>
+
+        <div id="clean-progress-box" class="progress-box" hidden>
+          <div class="progress-bar"><div id="clean-bar"></div></div>
+          <div class="progress-text" id="clean-status">Rebuilding...</div>
+        </div>
+      </section>
+
+      <!-- STEP 03: BEFORE VS AFTER RESULT -->
+      <section class="panel" id="result-panel" hidden>
+        <div class="panel-head">
+          <h2><span class="step">03</span> Fresh Video Ready · Before vs After Proof</h2>
+          <span class="success-pill" id="result-time-pill">Completed</span>
+        </div>
+
+        <div class="comparison-grid">
+          <div class="comp-card before">
+            <div class="comp-label">BEFORE (ORIGINAL FILE)</div>
+            <div class="comp-stat"><span>Embedded Metadata Tags:</span> <strong id="before-tag-count" class="red">0</strong></div>
+            <div class="comp-stat"><span>Embedded Chapters:</span> <strong id="before-chap-count">0</strong></div>
+            <div class="comp-stat"><span>File Size:</span> <strong id="before-size">—</strong></div>
+            <div class="comp-stat"><span>SHA-256 Fingerprint:</span> <code id="before-hash">—</code></div>
+          </div>
+
+          <div class="comp-card after">
+            <div class="comp-label">AFTER (FRESH SHIELDED VIDEO)</div>
+            <div class="comp-stat"><span>Remaining Metadata Tags:</span> <strong id="after-tag-count" class="green">0 (100% Wiped)</strong></div>
+            <div class="comp-stat"><span>Remaining Chapters:</span> <strong id="after-chap-count" class="green">0</strong></div>
+            <div class="comp-stat"><span>File Size &amp; Stream:</span> <strong id="after-size">—</strong></div>
+            <div class="comp-stat"><span>New SHA-256 Fingerprint:</span> <code id="after-hash" class="green-code">—</code></div>
+          </div>
+        </div>
+
+        <div class="applied-shields-box" id="applied-shields-box" hidden>
+          <div class="card-title" style="margin-bottom:8px">🛡️ Applied Copyright &amp; Metadata Shield Layers:</div>
+          <div class="shield-tags" id="applied-shields-list"></div>
+        </div>
+
+        <div class="inspector-grid" style="margin-top:18px">
+          <div class="video-card">
+            <div class="card-title">Fresh Output Preview</div>
+            <video id="output-player" controls preload="metadata"></video>
+          </div>
+          <div class="meta-card">
+            <div class="card-title">Post-Clean FFprobe Verification</div>
+            <div class="tags-table-wrap">
+              <table class="tags-table">
+                <thead><tr><th>Tag / Property</th><th>Verified Status</th></tr></thead>
+                <tbody id="after-tags-body"></tbody>
+              </table>
+            </div>
+            <div class="download-actions">
+              <a id="download-fresh-btn" class="primary download-btn" href="#" download>↓ Download Fresh Full Video (MP4)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: FRESH LIBRARY -->
+    <section id="history-view" hidden>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Your Fresh Rebuilt Videos</h2>
+          <button class="secondary" id="refresh-history-btn">Refresh List</button>
+        </div>
+        <div id="history-grid" class="history-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/assets/app.js?v=3"></script>
+</body>
+</html>
