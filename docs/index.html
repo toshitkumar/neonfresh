@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NeonFresh Studio · Full Video Metadata Wiper &amp; Transform Shield by Toshit Kumar</title>
+  <meta name="description" content="Free, local, open-source full-video metadata cleaner, stream rebuilder, transform shield, and auto movie intro/song remover by Toshit Kumar.">
+  <style>
+    :root {
+      --bg: #07060c;
+      --panel: #110f1a;
+      --panel-2: #181428;
+      --border: #2a2442;
+      --text: #f4f2fa;
+      --muted: #a199bc;
+      --pink: #ff3d6e;
+      --cyan: #3df3cb;
+      --lime: #b8ff43;
+      --purple: #9d4edd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 61, 110, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 10%, rgba(61, 243, 203, 0.14) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 6, 12, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      font-size: 16px;
+    }
+    .logo-mark {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 0 20px rgba(255, 61, 110, 0.45);
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .pill:hover { transform: translateY(-1px); border-color: var(--cyan); }
+    .pill.yt { border-color: rgba(255, 61, 110, 0.55); background: rgba(255, 61, 110, 0.12); }
+    .pill.gh { border-color: rgba(61, 243, 203, 0.5); background: rgba(61, 243, 203, 0.1); }
+
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      background: rgba(61, 243, 203, 0.08);
+      border: 1px solid rgba(61, 243, 203, 0.35);
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 auto 16px;
+      font-size: clamp(36px, 6vw, 60px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0 auto 28px;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), #e01e5a);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 10px 28px rgba(255, 61, 110, 0.38);
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      transition: border-color 0.15s ease;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+    }
+
+    .section { padding: 42px 0; }
+    .section-title {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .card.highlight {
+      border-color: rgba(255, 61, 110, 0.55);
+      background: linear-gradient(155deg, rgba(255, 61, 110, 0.12), var(--panel));
+    }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .proof-box {
+      background: var(--panel);
+      border: 1px solid rgba(61, 243, 203, 0.35);
+      border-radius: 18px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .proof-col {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .proof-col.after {
+      border-color: rgba(61, 243, 203, 0.5);
+    }
+    .proof-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13.5px;
+    }
+    .proof-row:last-child { border-bottom: none; }
+    .red { color: #ff6b8b; font-weight: 700; }
+    .green { color: var(--cyan); font-weight: 700; }
+    .lime { color: var(--lime); font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
+
+    .code-box {
+      background: #0c0a15;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 13.5px;
+      color: var(--cyan);
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer a { color: var(--cyan); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#">
+        <span class="logo-mark">NF↗</span>
+        <div>
+          NEONFRESH STUDIO
+          <small>BY TOSHIT KUMAR</small>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a class="pill yt" href="https://www.youtube.com/@TechwithToshit" target="_blank" rel="noopener">▶ YouTube · Toshit Kumar</a>
+        <a class="pill gh" href="https://github.com/toshitkumar/neonfresh" target="_blank" rel="noopener">★ GitHub Repository</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">100% LOCAL · FREE · OPEN-SOURCE VIDEO ENGINE</div>
+      <h1>Zero metadata. <em>Brand new full video.</em></h1>
+      <p>
+        NeonFresh Studio is a local full-length video metadata wiper, FFmpeg stream rebuilder,
+        multi-layer visual/audio transform shield, and automated Movie Intro &amp; Song detector —
+        built by <strong>Toshit Kumar</strong>. Runs completely on your PC at <code>http://127.0.0.1:8780</code>.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://raw.githubusercontent.com/toshitkumar/neonfresh/main/NeonFresh-Setup.bat" download="NeonFresh-Setup.bat">⬇ Download One-Click Windows Setup (.bat)</a>
+        <a class="btn-secondary" href="https://github.com/toshitkumar/neonfresh" target="_blank" rel="noopener">View Source on GitHub ↗</a>
+      </div>
+      <div class="hero-badges">
+        <span class="chip">✓ -map_metadata -1 · +bitexact</span>
+        <span class="chip">✓ Level 5 Full Movie Fortress Shield</span>
+        <span class="chip">✓ Auto Movie Intro &amp; Song Remover</span>
+        <span class="chip">✓ NVIDIA NVENC GPU &amp; CPU x264</span>
+        <span class="chip">✓ Before vs After SHA-256 Proof</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Core Capabilities</h2>
+      <p class="section-sub">Everything runs locally using FastAPI, FFmpeg, NumPy PCM audio analysis, and yt-dlp — zero cloud uploads, zero API fees.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">01 · METADATA &amp; HASH WIPER</div>
+          <h3>100% Container &amp; Chapter Clean</h3>
+          <p>Inspects hidden container tags, stream tags, encoder strings, and chapter markers via <code>ffprobe</code>, then strips them cleanly with <code>-map_metadata -1</code>, <code>-map_chapters -1</code>, and <code>+bitexact</code>.</p>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-tag">02 · LEVEL 5 FULL MOVIE FORTRESS</div>
+          <h3>76% PiP Blur Canvas &amp; Periodic Mirror</h3>
+          <p>Frames the movie inside a 76% Picture-in-Picture studio canvas over a mirrored blurred backdrop, adds periodic L/R mirror switches, dynamic breathing pan drift, subtle tilt, color LUT, and pixel micro-dither.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">03 · AUDIO SPECTRAL SHIELD</div>
+          <h3>Pitch Shift + 6-Band Notch + Voice Isolate</h3>
+          <p>Transforms audio without losing lip-sync using pitch/formant shift (+0.35 to +1.65 semitones), 6-band FFT notch filtering, broadcast stereo EQ, ambient spectral masking, or custom safe audio track replacement.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">04 · AI AUDIO SCANNER</div>
+          <h3>Auto Movie Intro, Credits &amp; Song Remover</h3>
+          <p>Scans embedded chapters and 8 kHz PCM audio sustain ratios to detect studio intros, ending credits, and musical numbers — letting you auto-cut song scenes, suppress music (-18dB), or mute song windows.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">05 · TEMPORAL RHYTHM SLICER</div>
+          <h3>Automated Timeline Desync</h3>
+          <p>Applies imperceptible 0.28s micro-trims every 18 seconds across long continuous scenes and seamlessly stitches segments with lossless FFmpeg concat before final rebuild.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">06 · DIRECT UPLOAD OR URL</div>
+          <h3>MP4, MKV, MOV, WEBM &amp; 4K Link Import</h3>
+          <p>Drag and drop any local full-length video or import directly from YouTube, Twitch, or Kick links up to 4K (2160p) with real-time progress tracking and a built-in Fresh Library.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Verified Before vs After Output</h2>
+      <p class="section-sub">Every rebuilt video is verified post-export with <code>ffprobe</code> and a brand-new <code>SHA-256</code> file fingerprint.</p>
+      <div class="proof-box">
+        <div class="proof-col">
+          <div class="card-tag" style="color:#ff6b8b">BEFORE · ORIGINAL SOURCE</div>
+          <div class="proof-row"><span>Tracking Metadata Tags</span><span class="red">title, artist, comment, copyright</span></div>
+          <div class="proof-row"><span>Chapters &amp; Studio Markers</span><span class="red">Embedded</span></div>
+          <div class="proof-row"><span>Original SHA-256 Hash</span><span class="red">9d2a4a0810e3e960a79b36a5</span></div>
+        </div>
+        <div class="proof-col after">
+          <div class="card-tag">AFTER · NEONFRESH REBUILD</div>
+          <div class="proof-row"><span>Tracking Metadata Tags</span><span class="green">0 Tags (100% Wiped)</span></div>
+          <div class="proof-row"><span>Chapters &amp; Markers</span><span class="green">0 Chapters (+bitexact)</span></div>
+          <div class="proof-row"><span>New SHA-256 Hash</span><span class="lime">b3a5e27650f2f41b408d253f</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Quick Install &amp; Launch (Windows)</h2>
+      <p class="section-sub">Clone from GitHub and launch in seconds on Python 3.10–3.13:</p>
+      <div class="code-box">git clone https://github.com/toshitkumar/neonfresh.git<br>cd neonfresh<br>.\run.ps1</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>NeonFresh Studio</strong> · Built &amp; maintained by <a href="https://www.youtube.com/@TechwithToshit" target="_blank" rel="noopener">Toshit Kumar</a> ·
+      <a href="https://github.com/toshitkumar/neonfresh" target="_blank" rel="noopener">GitHub</a> ·
+      Companion project to <a href="https://github.com/toshitkumar/neonclipping" target="_blank" rel="noopener">NeonClipping (Toshit Kumar Edition)</a>
+    </div>
+  </footer>
+</body>
+</html>
